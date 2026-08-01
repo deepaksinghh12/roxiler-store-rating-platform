@@ -1,0 +1,12 @@
+# Dependency directories
+node_modules/
+dist/
+
+# Secret files
+.env
+
+# Logging and temp files
+*.log
+.DS_Store
+.npm
+.eslintcache
