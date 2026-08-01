@@ -6,7 +6,6 @@ export const register = async (req, res, next) => {
   try {
     const { name, email, password, address, role } = req.body;
 
-    // Check if user already exists
     const existingUser = await prisma.user.findUnique({
       where: { email },
     });
@@ -17,7 +16,6 @@ export const register = async (req, res, next) => {
 
     const hashedPassword = await hashPassword(password);
 
-    // Create user
     const user = await prisma.user.create({
       data: {
         name,
@@ -83,7 +81,6 @@ export const changePassword = async (req, res, next) => {
     const { oldPassword, newPassword } = req.body;
     const userId = req.user.id;
 
-    // Find the user
     const user = await prisma.user.findUnique({
       where: { id: userId },
     });
@@ -92,13 +89,11 @@ export const changePassword = async (req, res, next) => {
       throw new ApiError(404, 'User not found');
     }
 
-    // Verify old password
     const isMatch = await comparePassword(oldPassword, user.password);
     if (!isMatch) {
       throw new ApiError(400, 'Incorrect old password');
     }
 
-    // Hash and update the new password
     const hashedPassword = await hashPassword(newPassword);
     await prisma.user.update({
       where: { id: userId },

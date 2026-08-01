@@ -15,7 +15,6 @@ export const validateRegister = (req, res, next) => {
     return next(new ApiError(400, 'Address must not exceed 400 characters'));
   }
 
-  // Password validation: 8-16 chars, 1 uppercase, 1 special character
   if (!password || password.length < 8 || password.length > 16) {
     return next(new ApiError(400, 'Password must be between 8 and 16 characters long'));
   }
@@ -24,7 +23,6 @@ export const validateRegister = (req, res, next) => {
     return next(new ApiError(400, 'Password must contain at least one uppercase letter'));
   }
 
-  // Any non-alphanumeric or underscore character acts as a special character
   if (!/[^A-Za-z0-9]/.test(password)) {
     return next(new ApiError(400, 'Password must contain at least one special character'));
   }

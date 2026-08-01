@@ -23,12 +23,10 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   }
 
   if (!isAuthenticated) {
-    // Redirect to login page but save the current location they were trying to access
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    // Redirect to home if user does not have permission
     return <Navigate to="/" replace />;
   }
 

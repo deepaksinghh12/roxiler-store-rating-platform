@@ -13,12 +13,11 @@ import {
 } from '@mui/material';
 import { useAuth } from '../context/AuthContext';
 
-// Define a premium modern dark theme
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#7c4dff', // Deep Purple Accent
+      main: '#7c4dff',
     },
     background: {
       default: '#0a0b0d',

@@ -2,7 +2,6 @@ import prisma from '../config/db.js';
 import { hashPassword } from '../services/authService.js';
 import ApiError from '../utils/ApiError.js';
 
-// Get counts for dashboard
 export const getDashboardStats = async (req, res, next) => {
   try {
     const [totalUsers, totalStores, totalRatings] = await Promise.all([
@@ -21,7 +20,6 @@ export const getDashboardStats = async (req, res, next) => {
   }
 };
 
-// Create a User (Admin option)
 export const createUser = async (req, res, next) => {
   try {
     const { name, email, password, address, role } = req.body;
@@ -63,7 +61,6 @@ export const createUser = async (req, res, next) => {
   }
 };
 
-// List Users with filtering and sorting
 export const listUsers = async (req, res, next) => {
   try {
     const { name, email, role, address, sortBy, sortOrder } = req.query;
@@ -108,7 +105,6 @@ export const listUsers = async (req, res, next) => {
   }
 };
 
-// Get single user details
 export const getUserDetails = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -154,7 +150,6 @@ export const getUserDetails = async (req, res, next) => {
   }
 };
 
-// Create a Store
 export const createStore = async (req, res, next) => {
   try {
     const { name, email, address, ownerId } = req.body;
@@ -163,7 +158,6 @@ export const createStore = async (req, res, next) => {
       throw new ApiError(400, 'Name, email, address, and ownerId are required');
     }
 
-    // Verify owner exists
     const owner = await prisma.user.findUnique({
       where: { id: ownerId },
     });
@@ -199,7 +193,6 @@ export const createStore = async (req, res, next) => {
   }
 };
 
-// List Stores
 export const listStores = async (req, res, next) => {
   try {
     const { name, address } = req.query;

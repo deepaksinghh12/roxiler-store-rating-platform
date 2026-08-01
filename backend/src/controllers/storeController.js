@@ -21,7 +21,6 @@ export const getStoresForUser = async (req, res, next) => {
       orderBy: { name: 'asc' },
     });
 
-    // Format output including average ratings and current user's rating
     const formattedStores = stores.map((store) => {
       const totalRatings = store.ratings.length;
       const sumRatings = store.ratings.reduce((sum, r) => sum + r.rating, 0);

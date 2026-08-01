@@ -3,7 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '../layouts/Layout';
 import ProtectedRoute from '../components/ProtectedRoute';
 
-// Pages
 import Home from '../pages/Home';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
@@ -16,12 +15,10 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        {/* Public Routes */}
         <Route index element={<Home />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
 
-        {/* Protected Routes - Authenticated Users */}
         <Route 
           path="stores" 
           element={
@@ -31,7 +28,6 @@ const AppRoutes = () => {
           } 
         />
 
-        {/* Owner only route */}
         <Route 
           path="owner" 
           element={
@@ -41,7 +37,6 @@ const AppRoutes = () => {
           } 
         />
 
-        {/* Admin only route */}
         <Route 
           path="admin" 
           element={
@@ -51,7 +46,6 @@ const AppRoutes = () => {
           } 
         />
 
-        {/* Fallback redirect */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

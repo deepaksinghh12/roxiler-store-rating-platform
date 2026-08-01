@@ -1,7 +1,6 @@
 import prisma from '../config/db.js';
 import ApiError from '../utils/ApiError.js';
 
-// Submit a new rating
 export const submitRating = async (req, res, next) => {
   try {
     const { storeId, rating, comment } = req.body;
@@ -16,7 +15,6 @@ export const submitRating = async (req, res, next) => {
       throw new ApiError(400, 'Rating must be an integer between 1 and 5');
     }
 
-    // Verify store exists
     const store = await prisma.store.findUnique({
       where: { id: storeId },
     });
@@ -25,7 +23,6 @@ export const submitRating = async (req, res, next) => {
       throw new ApiError(404, 'Store not found');
     }
 
-    // Check if user has already rated this store
     const existingRating = await prisma.rating.findUnique({
       where: {
         userId_storeId: {
@@ -57,7 +54,6 @@ export const submitRating = async (req, res, next) => {
   }
 };
 
-// Update an existing rating by storeId
 export const updateRating = async (req, res, next) => {
   try {
     const { storeId } = req.params;
@@ -73,7 +69,6 @@ export const updateRating = async (req, res, next) => {
       throw new ApiError(400, 'Rating must be an integer between 1 and 5');
     }
 
-    // Check if rating exists
     const existingRating = await prisma.rating.findUnique({
       where: {
         userId_storeId: {

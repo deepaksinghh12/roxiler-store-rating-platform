@@ -5,7 +5,6 @@ const PORT = process.env.PORT || 5000;
 
 async function main() {
   try {
-    // Test the database connection
     await prisma.$connect();
     console.log('Successfully connected to the PostgreSQL database via Prisma client.');
 
